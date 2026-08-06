@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 时代测试转型 · 循证资料 + 路线图</title>
+<style>
+  :root{--bg:#0f1216;--panel:#171c22;--panel2:#1e2530;--line:#2b333f;--txt:#e7edf3;--sub:#9aa7b4;
+    --accent:#4ea8de;--green:#57cc99;--gold:#ffd166;--red:#ff6b6b;--purple:#b191ff;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--txt);font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;line-height:1.7}
+  .wrap{max-width:940px;margin:0 auto;padding:0 16px 80px}
+  header{padding:36px 16px 20px;text-align:center;background:radial-gradient(1000px 340px at 50% -100px,rgba(78,168,222,.18),transparent)}
+  header h1{font-size:26px;letter-spacing:1px}
+  header .sub{color:var(--sub);margin-top:8px;font-size:14px}
+  nav{position:sticky;top:0;z-index:20;background:rgba(15,18,22,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:10px 12px}
+  nav button{white-space:nowrap;background:var(--panel);color:var(--sub);border:1px solid var(--line);padding:8px 14px;border-radius:20px;cursor:pointer;font-size:14px}
+  nav button.active{background:var(--accent);color:#0f1216;border-color:var(--accent);font-weight:700}
+  section{display:none;animation:fd .3s}section.show{display:block}
+  @keyframes fd{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+  h2.tt{font-size:20px;margin:26px 0 8px;display:flex;align-items:center;gap:10px}
+  h2.tt::before{content:"";width:5px;height:20px;background:var(--accent);border-radius:3px}
+  h3{font-size:16px;margin:20px 0 6px;color:var(--gold)}
+  p{margin:8px 0}
+  .disc{background:#2a1e1e;border:1px solid #5a2a2a;border-left:3px solid var(--red);padding:12px 16px;border-radius:8px;font-size:13px;color:#f0c8c8;margin:16px 0}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+  .ev{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0;font-size:14px}
+  .ev .id{font-weight:700;color:var(--accent);font-family:monospace}
+  .ev .claim{margin:4px 0 8px}
+  .ev .meta{font-size:12px;color:var(--sub);border-top:1px dashed var(--line);padding-top:8px}
+  .ev .meta a{color:var(--accent);word-break:break-all}
+  .badge{display:inline-block;font-size:11px;padding:1px 8px;border-radius:9px;font-weight:700;margin-left:6px}
+  .s-high{background:var(--green);color:#0f1216}.s-mid{background:var(--gold);color:#0f1216}
+  .s-low{background:#7a8290;color:#fff}.s-un{background:#5a6270;color:#fff}
+  .cav{color:#d9b98a;font-size:12px;margin-top:6px}
+  .tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:9px;background:var(--panel2);border:1px solid var(--line);color:var(--sub);margin-left:6px}
+  ul{margin:6px 0 6px 22px}li{margin:4px 0}
+  .step{border-left:2px solid var(--accent);padding:6px 0 6px 16px;margin:14px 0;position:relative}
+  .step::before{content:"";position:absolute;left:-7px;top:12px;width:12px;height:12px;border-radius:50%;background:var(--accent)}
+  .step h4{font-size:15px;color:var(--txt)}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px}
+  th,td{padding:8px 10px;border:1px solid var(--line);text-align:left;vertical-align:top}
+  th{background:var(--panel2);color:var(--sub)}
+  .keep{color:var(--green);font-weight:700}.drop{color:var(--red)}
+  .src{color:var(--sub);font-size:12px;margin-top:26px;text-align:center;border-top:1px solid var(--line);padding-top:16px}
+  .mine{background:#1a2230;border-left:3px solid var(--purple);padding:10px 14px;border-radius:8px;font-size:13px;color:#cbbfe6;margin:12px 0}
+</style>
+</head>
+<body>
+<header>
+  <h1>AI 时代，测试的核心竞争力与转型</h1>
+  <div class="sub">循证资料（带出处）+ 转型路线图 · <span id="ts"></span></div>
+</header>
+<nav id="nav">
+  <button data-t="sum" class="active">📌 一页结论</button>
+  <button data-t="jobs">📊 岗位影响（证据）</button>
+  <button data-t="path">🚀 转AI路径（证据）</button>
+  <button data-t="road">🗺️ 转型路线图</button>
+  <button data-t="skill">🧰 能力清单</button>
+  <button data-t="gap">⚠️ 证据缺口</button>
+</nav>
+<div class="wrap">
+
+<div class="disc">
+⚠️ <b>怎么读这份资料</b>：带 <span class="ev" style="padding:0 6px;margin:0"><span class="id">编号</span></span> 的是<b>联网查证</b>的证据卡，每张标了来源和强度；标 <span class="tag" style="background:#1a2230;border-color:#b191ff;color:#cbbfe6">分析</span> 的是我基于经验的判断，非查证结论。<b>证据强度</b>：<span class="badge s-high">高</span>一手大样本调查 / <span class="badge s-mid">中</span>有立场或自评 / <span class="badge s-low">低</span>二手转述 / <span class="badge s-un">不确定</span>。数字凡查不到一手出处的都已注明。<b>本资料不替你做人生决定，只把变量和证据摆清楚。</b>
+</div>
+
+<!-- 一页结论 -->
+<section id="sum" class="show">
+  <h2 class="tt">一页看完</h2>
+  <div class="card">
+    <h3>1. 岗位在变，不是消失，是分化</h3>
+    <p>行业调查显示到 2025 年约 <b>89–90%</b> 组织在试点或部署生成式 AI 增强的质量工程，但真正企业级规模化只有 <b>15%</b> <span class="badge s-high">高</span>[A1]。同时 <b>82%</b> 测试者日常仍在做手工测试 <span class="badge s-mid">中</span>[A5]。<b>被压缩的是重复执行，被抬高的是判断、风险分析、探索式测试</b>[A7]。</p>
+    <h3>2. 还要学编程——但目的从"手写"变"读懂+校验"</h3>
+    <p>真实的 AI QA 岗位 JD 里，核心仍是 <b>Python + PyTest + API 测试 + CI/CD</b>，再叠加大模型评测新技能 <span class="badge s-high">高</span>[D2]。<span class="tag" style="background:#1a2230;border-color:#b191ff;color:#cbbfe6">分析</span>门槛其实降了：让 AI 写代码，你要能读、能判断它对不对、揪出"假绿"。</p>
+    <h3>3. 转 AI 有真实岗位，且对测试人可迁移</h3>
+    <p>AI QA、LLM 评测工程师、AI 红队都是真在招的岗位 <span class="badge s-high">高</span>[D1][D3][D5]。<b>测试人的"找 bug / 边界思维"在 AI 红队和评测里是直接优势</b>[D6]。</p>
+    <div class="mine">我的一句话建议（非查证）：别急着转行，先把「AI + 测试」走深——风险最低，还是转 AI 岗的跳板。你缺的不是技能，是把已经在做的事讲成方法论、变成个人标签。</div>
+  </div>
+</section>
+
+<!-- 岗位影响 -->
+<section id="jobs">
+  <h2 class="tt">AI 对测试岗位的影响（联网查证）</h2>
+  <p style="color:var(--sub);font-size:13px">来源以 World Quality Report、Katalon State of Software Quality、Stack Overflow 开发者调查等一手行业报告为主。</p>
+
+  <div class="ev"><span class="id">A1</span><span class="badge s-high">高</span>
+    <div class="claim">行业整体已大规模拥抱生成式 AI 做测试：2024 年 68% 组织已使用或已定路线图；到 2025 年约 89–90% 在试点或部署，但企业级规模化仅 15%。</div>
+    <div class="meta">Capgemini/Sogeti《World Quality Report 2024-25 / 2025》（2025 版覆盖 22 国、10 行业、2000+ 高管）<br><a href="https://www.prnewswire.com/news-releases/world-quality-report-2025-ai-adoption-surges-in-quality-engineering-but-enterprise-level-scaling-remains-elusive-302614772.html">WQR 2025 新闻稿</a>
+    <div class="cav">⚠️ 厂商卖 QE 服务、有推广立场；"89%"多为试点而非规模化。别把"行业89%"当成"我司也该被替代"。</div></div></div>
+
+  <div class="ev"><span class="id">A2</span><span class="badge s-mid">中</span>
+    <div class="claim">生产力提升官方口径平均约 19%，但约 1/3 组织收益甚微；2024 版称 72% 受访者因 AI 而"自动化加速"。</div>
+    <div class="meta">Capgemini《World Quality Report 2025 / 2024-25》
+    <div class="cav">⚠️ 19% 是受访者自评、非独立实测，且是"平均"，掩盖了 1/3 几乎无收益的组织。</div></div></div>
+
+  <div class="ev"><span class="id">A3</span><span class="badge s-low">低</span>
+    <div class="claim">Gartner 被广泛引述预测：到 2027 年 80% 企业将把 AI 测试工具集成进工具链（2023 年仅约 15%）。</div>
+    <div class="meta">多篇二手文章转述 Gartner，<b>未核到 Gartner 一手原文</b>
+    <div class="cav">⚠️ 二手转述，且"工具采用率"≠"岗位被替代率"。严肃引用前需回 Gartner 原报告核对。</div></div></div>
+
+  <div class="ev"><span class="id">A4</span><span class="badge s-low">低</span>
+    <div class="claim">招聘端结构分化：有报道称 AI Test Engineer 岗大增（EU 约 +45%），通用 Tester 增长不足 5%，手工测试岗自 2023 下滑约 43%。</div>
+    <div class="meta">招聘趋势文章转述 LinkedIn 2025 数据，<b>未见 LinkedIn 官方原报告</b>
+    <div class="cav">⚠️ 来自招聘/培训机构博客（有引流卖课立场），多为欧美市场；中国 QA 招聘结构与职称口径不同，不能直接套。</div></div></div>
+
+  <div class="ev"><span class="id">A5</span><span class="badge s-mid">中</span>
+    <div class="claim">手工测试没消失：82% 测试者日常仍做手工测试；同时 72% 团队已用 AI 做用例/脚本、76% 在测试中用 AI 工具、82% 认为未来 3-5 年 AI 技能"关键"。</div>
+    <div class="meta">Katalon《2025 State of Software Quality Report》（1500+ 全球 QA 从业者）<br><a href="https://katalon.com/reports/state-quality-2025">katalon.com/reports/state-quality-2025</a>
+    <div class="cav">⚠️ Katalon 是测试工具厂商，样本偏向已关注 AI 的从业者，可能高估采用；未拆出中国数据。</div></div></div>
+
+  <div class="ev"><span class="id">A6</span><span class="badge s-mid">中</span>
+    <div class="claim">"AI 悖论"：用 AI 工具的测试者反而更担心被替代（约为不用者的两倍），但采用仍在加速；67% 团队在持续学习。</div>
+    <div class="meta">Katalon 2025 报告及新闻稿 "AI Paradox in QA"
+    <div class="cav">⚠️ "担心被替代"是主观情绪，不等于实际裁员率；厂商叙事倾向导向"赶紧学 AI"。</div></div></div>
+
+  <div class="ev"><span class="id">A7</span><span class="badge s-low">低</span>
+    <div class="claim">任务维度：AI 主要接管重复性工作（生成脚本、去重套件、识别 flaky 用例、无代码写用例）；探索式测试、模糊需求理解、风险分析、共情用户仍难被替代。</div>
+    <div class="meta">多篇 2025 综述/观点文章（Artech、QAble、Rainforest QA 报告）
+    <div class="cav">⚠️ 多为厂商博客/观点综述而非硬数据；"哪些需要人"是行业共识叙事，方向可信但缺严格量化。</div></div></div>
+
+  <div class="ev"><span class="id">A8</span><span class="badge s-high">高</span>
+    <div class="claim">开发者整体：Stack Overflow 2025 调查约 84% 在用或计划用 AI，但正面情绪从约 70% 降到 60%，信任 AI 准确性者仅 33%（2024 为 43%）；64% 仍不认为 AI 威胁自己工作。</div>
+    <div class="meta">Stack Overflow《2025 Developer Survey》<br><a href="https://survey.stackoverflow.co/2025/ai/">survey.stackoverflow.co/2025/ai</a>
+    <div class="cav">⚠️ 是"开发者整体"非专门 QA 口径，外推需谨慎；样本以欧美英语社区为主。</div></div></div>
+</section>
+
+<!-- 转AI路径 -->
+<section id="path">
+  <h2 class="tt">测试转 AI 方向的真实路径（联网查证）</h2>
+  <p style="color:var(--sub);font-size:13px">证据来自真实招聘 JD 与岗位平台，尽量核到一手；薪资类多为聚合区间、可信度低已注明。</p>
+
+  <div class="ev"><span class="id">D1</span><span class="badge s-high">高</span>
+    <div class="claim">"AI QA / GenAI 测试工程师"真实在招：JD 要求测 LLM/RAG/多智能体工作流，用 LangSmith/Ragas/TruLens 做评测，报告 hallucination rate、grounding、Precision@K，参与红队与偏见检测。</div>
+    <div class="meta">OpenText/Webroot "Lead QA Engineer- AI" JD, 2025<br><a href="https://jobs.accel.com/companies/webroot/jobs/76530060-lead-quality-assurance-engineer-ai">真实 JD 链接</a>
+    <div class="cav">⚠️ 单条 JD（印度海得拉巴），要 7–10 年 QA + 2 年 AI/ML，属"资深传统 QA 加 AI 技能"，非入门。</div></div></div>
+
+  <div class="ev"><span class="id">D2</span><span class="badge s-high">高</span>
+    <div class="claim">该岗能力对传统测试人可迁移：核心仍是 Python+PyTest、API 测试(Postman)、CI/CD(GitLab/Jenkins)、Docker/K8s，叠加 LLM/RAG/向量库、LangChain/LangGraph、评测框架与可观测性。</div>
+    <div class="meta">同 OpenText/Webroot JD, 2025
+    <div class="cav">⚠️ 单一 JD 归纳，不同公司技术栈有差异。</div></div></div>
+
+  <div class="ev"><span class="id">D3</span><span class="badge s-mid">中</span>
+    <div class="claim">专门的 "LLM evaluation engineer / LLM Evaluator" 岗位在多平台挂招（Mercor、Dice、Indeed、ZipRecruiter、Techstars），职责为设计评测指标、跑 benchmark、搭评测流水线。</div>
+    <div class="meta">聚合自 ZipRecruiter / Mercor / Techstars 招聘条目, 2025-2026
+    <div class="cav">⚠️ "LLM Evaluator"常混两类：数据标注/众包评审（低门槛按时薪）与 评测工程师（要 CS 学位+工程经验）。别把两者当一回事。</div></div></div>
+
+  <div class="ev"><span class="id">D4</span><span class="badge s-low">低</span>
+    <div class="claim">ZipRecruiter 显示 "Llm Evaluator" 类岗薪资区间约 $44k–$190k（全美）。</div>
+    <div class="meta">ZipRecruiter 搜索页标题, 2026
+    <div class="cav">⚠️ 仅来自搜索结果页标题（正文 403 未取到），跨度极大、混合标注类与工程类，不能视为单一岗位真实薪资。</div></div></div>
+
+  <div class="ev"><span class="id">D5</span><span class="badge s-high">高</span>
+    <div class="claim">"AI Red Teamer"是新兴且入门门槛相对最低的 AI 安全岗：构造对抗性 prompt（越狱/prompt injection/绕过），记录漏洞写报告，有真实 entry-level 招聘。</div>
+    <div class="meta">10a Labs "AI Red Teamer (Entry Level)" JD, 2025<br><a href="https://builtin.com/job/ai-red-teamer-entry-level/7021474">真实 JD 链接</a>
+    <div class="cav">⚠️ 薪资 $60k–$70k（美国DC），仍要 CS/语言学本科+基础 Python+强写作+双语；"低门槛"是相对 AI 安全其他岗，非零基础。</div></div></div>
+
+  <div class="ev"><span class="id">D6</span><span class="badge s-mid">中</span>
+    <div class="claim">AI 红队看重非常规背景（语言学、写作）与对抗性思维、写作能力，CTF 排名/实战比工龄更重要——对测试人的"找 bug/边界思维"是可迁移优势。</div>
+    <div class="meta">AICareerFinder "AI Red Team Specialist Career Guide", 2025；辅证 HackTheBox Academy "AI Red Teamer Path"
+    <div class="cav">⚠️ 职业指南类（非官方 JD），薪资区间为该站估算未独立核实；主要反映欧美市场。</div></div></div>
+
+  <div class="ev"><span class="id">D7</span><span class="badge s-high">高</span>
+    <div class="claim">LLM/RAG 评测有成型方法论：LLM-as-a-Judge 打分 + faithfulness（是否基于检索上下文）、answer relevancy、hallucination、context relevance、toxicity 等维度。</div>
+    <div class="meta">Evidently AI "LLM-as-a-judge: a complete guide", 2025；DeepEval "LLM-as-a-Judge"<br><a href="https://www.evidentlyai.com/llm-guide/llm-as-a-judge">evidentlyai.com/llm-guide/llm-as-a-judge</a>
+    <div class="cav">⚠️ 开源框架/厂商指南（有营销倾向），但方法论与学术界一致。这是转评测岗要掌握的知识体系。</div></div></div>
+
+  <div class="ev"><span class="id">D8</span><span class="badge s-mid">中</span>
+    <div class="claim">MLOps（含 model testing & validation）是高增长方向，测试/验证是其标准环节之一。</div>
+    <div class="meta">EliteRecruitments / IABAC MLOps 趋势, 2025（"9.8×增长"转引自 LinkedIn Emerging Jobs，未直接核到原报告）
+    <div class="cav">⚠️ MLOps 偏 ML 工程/平台，对纯功能测试背景跨度较大，需补数据/K8s/CI-CD 硬技能。</div></div></div>
+
+  <div class="ev"><span class="id">D9</span><span class="badge s-mid">中</span>
+    <div class="claim">国内头部厂测试岗 JD 已普遍要求 AI 技能：Prompt Engineering/RAG/Agent 框架/向量库/对话状态管理等，测试角色向"AI 编排+质量架构"转型。</div>
+    <div class="meta">颜究僧《AI 冲击下的软件测试职业》博客园, 2025；知乎相关讨论
+    <div class="cav">⚠️ 中文来源为个人博客/知乎，非官方统计；"需求同比+40%""AI测试专家年薪70万+"等数字未查到确切原始出处，不作硬数据引用。</div></div></div>
+
+  <div class="ev"><span class="id">D10</span><span class="badge s-mid">中</span>
+    <div class="claim">传统 QA 的"自动化/缺陷三查"经验正被复用到 AI 场景：AI QA 岗常同时要"用 LLM 提升测试效率"与"测试 LLM 系统本身"两类能力。</div>
+    <div class="meta">聚合自 Milestone Technologies 等 GenAI/LLM QA JD 摘要, 2025
+    <div class="cav">⚠️ 原页 403 未取全文，结论来自搜索摘要；Indeed"上万条 AI QA 岗"含大量宽泛匹配。</div></div></div>
+</section>
+
+<!-- 路线图 -->
+<section id="road">
+  <h2 class="tt">转型路线图（我的分析，非查证）</h2>
+  <div class="mine">以下是结合上面证据 + 我对你情况（测试工程师、已在自建 AI 工具）的判断给的路径。是建议不是查证结论，请自行取舍。</div>
+
+  <h3>两条路，别混</h3>
+  <table>
+    <tr><th>路线</th><th>是什么</th><th>适合谁</th><th>风险</th></tr>
+    <tr><td><b>A. AI + 测试</b><br>（首选）</td><td>不换行，成为团队里最会用 AI、最能推动测试 AI 化的人</td><td>几乎所有在职测试；你已在路上</td><td class="keep">最低，建立在已有专业上</td></tr>
+    <tr><td><b>B. 测试 AI 产品</b></td><td>转去做 LLM 评测 / AI 应用 QA / AI 红队 / MLOps 测试</td><td>想吃新蓝海、愿补新技能的人</td><td>中，多在头部厂/欧美，需补硬技能</td></tr>
+  </table>
+
+  <div class="step"><h4>阶段 0（现在–1 个月）：把已有的事讲成方法论</h4>
+  你已经在做 AI 辅助测试了，缺的是"沉淀+标签"。把自建的测试流水线写成团队能用的文档/分享，从"会用工具的人"变成"定义怎么用的人"。</div>
+
+  <div class="step"><h4>阶段 1（1–3 个月）：AI+测试走深</h4>
+  <ul><li>练"读代码/校验 AI 产出"的能力，专盯 AI 生成用例的"假绿"[A7]</li>
+  <li>把"生成→校验"拆成两段（对抗式验证），别让 AI 一步到位</li>
+  <li>在团队里推 1–2 个 AI 测试实践并量化效果（对标 A2 的 19% 生产力口径，用你自己团队的真实数字）</li></ul></div>
+
+  <div class="step"><h4>阶段 2（3–6 个月）：补 AI 测试的知识体系</h4>
+  <ul><li>学 LLM 评测方法论：LLM-as-a-Judge、faithfulness、hallucination、relevancy[D7]</li>
+  <li>动手玩一个评测框架（Ragas / DeepEval / LangSmith 任一）[D1][D7]</li>
+  <li>用你已有的国产 key（DeepSeek/GLM/Kimi）搭个小评测 demo——这就是转 B 的敲门砖</li></ul></div>
+
+  <div class="step"><h4>阶段 3（6 个月+）：顺势择机</h4>
+  成为"AI 测试第一人"后，AI 项目会自己找上门，那时再顺势往 B 走（评测工程师 / AI 红队），比裸辞转行稳得多。红队方向尤其适合你——测试的边界思维是直接优势[D6]。</div>
+</section>
+
+<!-- 能力清单 -->
+<section id="skill">
+  <h2 class="tt">能力清单：留什么 / 补什么</h2>
+  <div class="card">
+  <h3>✅ 继续深耕（AI 短期替不了）</h3>
+  <ul>
+    <li><span class="keep">该测什么</span>——需求评审看出坑、边界、牵连模块的能力[A7]</li>
+    <li><span class="keep">质量风险判断</span>——能不能发版、bug 多严重、漏测代价，且为之负责</li>
+    <li><span class="keep">探索式测试</span>——模糊需求理解、共情用户、预判怪异用例[A7]</li>
+    <li><span class="keep">指挥 AI 的能力</span>——拆流程、校验产出、串流水线（你已在做）</li>
+  </ul>
+  <h3>🔧 要补（AI 时代的新基本功）</h3>
+  <ul>
+    <li>代码<b>鉴赏力</b>：读懂+改+校验 AI 写的代码（比手写更重要）[D2]</li>
+    <li>Python + PyTest + API + CI/CD——传统硬技能仍是底座[D2]</li>
+    <li>LLM 评测方法论 + 一个评测框架[D7]</li>
+    <li>（选 B 才需）向量库 / LangChain / 可观测性 / K8s[D2][D8]</li>
+  </ul>
+  <h3>📉 可以放手（正在贬值）</h3>
+  <ul>
+    <li class="drop">纯手工点点点、纯脚本拼装——正被 AI 接管[A7]</li>
+    <li class="drop">"背语法、记 API"式的编程学习——让 AI 写即可</li>
+  </ul>
+  </div>
+</section>
+
+<!-- 证据缺口 -->
+<section id="gap">
+  <h2 class="tt">证据缺口（老实说这份资料的局限）</h2>
+  <div class="card">
+  <table>
+    <tr><th>缺口</th><th>性质</th></tr>
+    <tr><td>中国本地测试岗位的岗位增减、薪资、JD 变化的<b>官方统计</b></td><td>没查到一手数据；A4/D9 的国内数字都是二手/博客，不可当硬数据</td></tr>
+    <tr><td>"AI 让测试岗净减少多少"的<b>因果证据</b></td><td>现有全是"工具采用率""情绪调查"，不等于岗位替代率</td></tr>
+    <tr><td>4 路检索里 2 路（编程需求 / AI辅助测试实践）<b>因进程中断未完成联网查证</b></td><td>相关结论主要靠 A5/A7/D2/D7/D10 的卡 + 我的分析，非专门查证</td></tr>
+    <tr><td>薪资数字（D4 等）</td><td>聚合区间跨度大、混岗，参考价值低</td></tr>
+  </table>
+  <p style="color:var(--sub);font-size:13px;margin-top:10px">👉 想补齐 2 路缺口，可以让我重跑那两个检索方向；想要中国本地数据，需要专门查国内招聘平台/统计口径。</p>
+  </div>
+</section>
+
+<div class="src">证据卡由 4 路并行联网检索产出（A/D 完成，B/C 中断），每条标注来源与强度 · AI 生成、可能有错，引用前请核对原始出处 · 本资料摆变量与证据，不替你做决定</div>
+</div>
+<script>
+document.getElementById('ts').textContent='整理于 '+new Date().toLocaleDateString('zh-CN');
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+  document.querySelectorAll('section').forEach(s=>s.classList.remove('show'));
+  document.getElementById(b.dataset.t).classList.add('show');window.scrollTo({top:0,behavior:'smooth'});});
+</script>
+</body>
+</html>
